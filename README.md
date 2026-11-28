@@ -1,145 +1,79 @@
-# Anagrams - Word Puzzle Game
+# Anagrams
 
-A cozy word-play challenge with casino-style elegance. Play solo or challenge friends in real-time multiplayer matches!
+A fast word game. Spell as many words as you can from a rack of 5–10 letters before the clock runs out. Play solo, or race friends live on the same letters by sending a link. No sign-up is needed.
 
-## Features
+- **Solo:** one tap to start, instant feedback on every word, and a results screen with every word you missed. There's a daily puzzle at `/play?daily=1`.
+- **Multiplayer:** create a room, share the link, and anyone who opens it lands in the lobby. Rounds are timed by the server, scores update live, and words stay secret until the round ends.
+- **Accessible:** full keyboard play (type letters, Enter submits, Backspace, Escape clears, Space shuffles), screen-reader announcements, and reduced-motion support.
 
-- **Single Player Mode**: Challenge yourself with increasingly difficult word puzzles
-- **Multiplayer Mode**: Compete against friends or random players in real-time matches
-- **Casino-Style UI**: Beautiful, elegant interface with smooth animations
-- **Real-time Scoring**: Track your progress and compete on leaderboards
-- **Customizable Settings**: Adjust game settings to match your preferences
+## Getting started
 
-## Getting Started
+Requires Node ≥ 20.12. The maintenance scripts (`build:dict`, `db:migrate`, `e2e:rooms`) need Node ≥ 22.6.
 
-### Prerequisites
-
-- npm or pnpm
-- PostgreSQL database (Neon recommended)
-
-### Installation
-
-1. Clone the repository:
 ```bash
 git clone https://github.com/NeroSiegfried/anagrams2/
 cd anagrams2
-```
-
-2. Install dependencies:
-```bash
 npm install
-# or
-pnpm install
+npm run dev          # http://localhost:3000
 ```
 
-3. Set up environment variables:
+No database or environment variables are needed to play. To enable accounts and the leaderboard, copy `.env.example` to `.env.local`, set `DATABASE_URL` (Postgres, e.g. Neon) and `SESSION_SECRET`, then run:
+
 ```bash
-cp .env.example .env.local
-# Edit .env.local with your database URL and other settings
+npm run db:migrate
 ```
 
-4. Run database migrations:
-```bash
-npm run db:push
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `npm run dev` / `build` / `start` | Next.js dev server, production build (type errors fail it), production server |
+| `npm test` | Unit and integration tests (Vitest; database tests run on PGlite, no setup needed) |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run build:dict` | Rebuilds `data/dictionary/*` from the word-list sources (changes which puzzle each seed produces) |
+| `npm run db:migrate` | Applies `db/migrations/*.sql` to `DATABASE_URL` |
+| `npm run e2e:rooms` | Two-client protocol and integrity checks against a running server (`BASE=http://localhost:3000`) |
+| `npm run load:rooms` | Room load test (`ROOMS=25 PLAYERS=8`) |
+
+## How it works
+
+- **The dictionary is data, not database rows.** 125,222 words are compiled into an anagram index that loads in about 60 ms at server start, and solves any rack in under a millisecond.
+- **Puzzles are seeded.** The same length and seed always give the same puzzle, so puzzles cache forever and the next one is prefetched while you play.
+- **One rules engine.** The browser, the room server and the solo re-check all share `lib/game/core`.
+- **The server owns multiplayer.** Rooms run lobby → countdown → playing → results on server timers. Players send intents over HTTP and receive room snapshots over Server-Sent Events, with no polling. The server judges every word and keeps every score.
+- **Identity is a signed cookie.** Guests are automatic, and accounts are optional.
+
+The full design (why, trade-offs and decisions) is in [docs/architecture/README.md](docs/architecture/README.md), and the interfaces are in [docs/architecture/contracts.md](docs/architecture/contracts.md).
+
+### Project layout
+
+```
+app/                 routes (pages + app/api route handlers)
+components/game      board pieces: rack, slots, timer, score, players, results
+components/screens   page-level screens (solo, hub, room, settings)
+components/ui        primitives on native elements
+lib/game/core        pure engine: scoring, judging, solver, seeded RNG
+lib/game/client      round reducer and hooks (solo, room, keyboard, clock sync)
+lib/server           dictionary, puzzles, rooms, realtime, identity, database
+data/dictionary      generated word index + sources and licences
+db/migrations        the database schema
+bench/               v1-vs-v2 benchmark harness
 ```
 
-5. Start the development server:
-```bash
-npm run dev
-```
+## Deployment
 
-## Development Scripts
+The defaults keep live rooms in the memory of one Node process, which suits a single long-running server (`npm run build && npm start` on Railway, Fly, Render, a VPS, Docker). For serverless or several instances, implement the Redis room store and a Pusher/Ably/Redis realtime bus behind the existing interfaces: see [docs/redesign/perf.md](docs/redesign/perf.md) §4.
 
-- `npm run dev` - Start development server with Turbo mode
-- `npm run dev:stable` - Start development server with increased memory allocation
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run dev-refresh` - Diagnostic script to check and restart development server
+**Security note:** Next.js 14.2.35 is the last 14.x release. Some advisories are fixed only in Next ≥ 15.5, including one for Windows-hosted servers, so don't host production on Windows until the upgrade.
 
-## Troubleshooting
+## Performance and quality
 
-### Home Page Loading Issues
+v2 was measured against the previous version on the same machine. Results are in [docs/architecture/RESULTS.md](docs/architecture/RESULTS.md), and the harness is in [bench/](bench/README.md).
 
-If you experience unreliable home page loading or need to restart the server frequently:
+## Credits
 
-#### Common Causes:
-1. **Database Connection Issues**: The app now includes a real database health check
-2. **Auth Context Loading**: Improved error handling and timeouts
-3. **Hydration Mismatches**: Better client-side hydration handling
-4. **Memory Issues**: Optimized webpack configuration and memory management
-
-#### Solutions:
-
-1. **Use the stable development server**:
-   ```bash
-   npm run dev:stable
-   ```
-
-2. **Clear Next.js cache**:
-   ```bash
-   rm -rf .next
-   npm run dev
-   ```
-
-3. **Check database connection**:
-   - Look for the database status indicator in the top-right corner
-   - If it shows "Database Connection Failed", check your DATABASE_URL
-
-4. **Clear browser cache and cookies**:
-   - Hard refresh (Ctrl+Shift+R)
-   - Clear browser data for localhost
-
-5. **Check for errors**:
-   - Open browser developer tools
-   - Check Console and Network tabs for errors
-   - Look for any failed API requests
-
-6. **Use the diagnostic script**:
-   ```bash
-   npm run dev-refresh
-   ```
-
-#### Prevention:
-
-- The app now includes error boundaries to catch and handle errors gracefully
-- Improved auth context with timeout handling
-- Better hydration management for client-side components
-- Optimized webpack configuration for development
-
-### Database Issues
-
-If you encounter database-related problems:
-
-1. **Check your DATABASE_URL** in `.env.local`
-2. **Verify database connectivity** using the health check endpoint
-3. **Run database setup scripts** if needed:
-   ```bash
-   node scripts/setup-database.js
-   ```
-
-### Performance Issues
-
-- Use `npm run dev:stable` for better memory management
-- The app now includes optimized bundle splitting
-- Improved hot reloading configuration
-
-## Architecture
-
-- **Frontend**: Next.js 14 with React 18
-- **Styling**: Tailwind CSS with custom casino theme
-- **Animations**: Framer Motion
-- **Database**: PostgreSQL with Neon
-- **Authentication**: Custom session-based auth
-- **Real-time**: WebSocket connections for multiplayer
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+Word lists: ENABLE (public domain), a common-word list derived from Wiktionary frequency lists, and the LDNOOBW blocklist (CC BY 4.0). See [data/dictionary/README.md](data/dictionary/README.md).
 
 ## License
 
-This project is licensed under the MIT License.
+MIT

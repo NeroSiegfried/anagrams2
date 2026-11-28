@@ -1,21 +1,21 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { authService } from '@/lib/auth-service'
+/**
+ * POST /api/auth/logout {} → MeResponse for a fresh guest identity. Revokes the account session (if any) and
+ * replaces the cookie. Works without a database (then it simply issues a new guest).
+ */
+import type { MeResponse } from '@/lib/game/types'
+import { logout } from '@/lib/server/accounts'
+import { serverFeatures } from '@/lib/server/features'
+import { json } from '@/lib/server/http'
+import { getIdentity, identityCookie, newGuest, publicIdentity, withCookie } from '@/lib/server/identity'
 
-export async function POST(request: NextRequest) {
-  try {
-    const { sessionToken } = await request.json()
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
 
-    if (sessionToken) {
-      await authService.deleteSession(sessionToken)
-    }
-
-    return NextResponse.json({ success: true })
-
-  } catch (error) {
-    console.error('Logout error:', error)
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    )
-  }
-} 
+export async function POST(request: Request): Promise<Response> {
+  const current = getIdentity(request)
+  await logout(current)
+  // A guest "logging out" keeps their guest identity; an account becomes a brand-new guest.
+  const identity = current && current.kind === 'guest' ? current : newGuest()
+  const me: MeResponse = { identity: publicIdentity(identity), features: serverFeatures() }
+  return withCookie(json(me), identityCookie(request, identity))
+}

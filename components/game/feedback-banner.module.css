@@ -1,0 +1,117 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 40px;
+  min-inline-size: 0;
+  pointer-events: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: 100%;
+  min-block-size: 34px;
+  padding: 6px 14px 6px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.7);
+  animation: pill-life 2600ms var(--ease-out) both;
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  inline-size: 18px;
+  block-size: 18px;
+  flex-shrink: 0;
+  stroke-width: 2.6;
+}
+
+.pill[data-kind='valid'] {
+  background: rgb(var(--success-surface));
+  color: rgb(var(--success-ink));
+}
+
+.pill[data-kind='pangram'] {
+  background:
+    linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.75) 45%, transparent 60%) no-repeat,
+    var(--brass-face);
+  background-size: 250% 100%, 100% 100%;
+  color: rgb(var(--bonus-ink));
+  font-size: var(--text-md);
+  box-shadow:
+    0 0 0 2px rgb(var(--bonus) / 0.6),
+    0 0 24px rgb(var(--bonus) / 0.5),
+    0 6px 16px -8px rgb(0 0 0 / 0.7);
+  animation:
+    pill-life 3200ms var(--ease-out) both,
+    pill-shimmer 1200ms 250ms var(--ease-in-out) both;
+}
+
+.pill[data-kind='not-a-word'],
+.pill[data-kind='not-in-rack'] {
+  background: rgb(var(--danger-surface));
+  color: rgb(var(--danger-ink));
+}
+
+.pill[data-kind='duplicate'] {
+  background: rgb(var(--warning-surface));
+  color: rgb(var(--warning-ink));
+}
+
+.pill[data-kind='too-short'] {
+  background: rgb(var(--info-surface));
+  color: rgb(var(--info-ink));
+}
+
+.pill[data-kind='round-over'] {
+  background: rgb(var(--felt-950) / 0.85);
+  color: rgb(var(--cream-50));
+  box-shadow: inset 0 0 0 1px rgb(var(--line) / 0.2);
+  animation: pill-in calc(var(--dur-base) * var(--motion)) var(--ease-spring) both;
+}
+
+@keyframes pill-life {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(6px * var(--motion))) scale(calc(1 - 0.1 * var(--motion)));
+  }
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pill-shimmer {
+  from {
+    background-position: 120% 0, 0 0;
+  }
+  to {
+    background-position: -120% 0, 0 0;
+  }
+}

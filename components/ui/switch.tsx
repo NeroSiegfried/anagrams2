@@ -1,29 +1,60 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import * as SwitchPrimitives from "@radix-ui/react-switch"
+import * as React from 'react'
+import clsx from 'clsx'
+import styles from './switch.module.css'
 
-import { cn } from "@/lib/utils"
+export interface SwitchProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'role' | 'checked' | 'onChange' | 'size'> {
+  checked: boolean
+  onCheckedChange: (checked: boolean) => void
+  /** Visible label. Omit only when an external <Label htmlFor={id}> labels the switch. */
+  label?: React.ReactNode
+  description?: React.ReactNode
+  className?: string
+}
 
-const Switch = React.forwardRef<
-  React.ElementRef<typeof SwitchPrimitives.Root>,
-  React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root>
->(({ className, ...props }, ref) => (
-  <SwitchPrimitives.Root
-    className={cn(
-      "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
-      className
-    )}
-    {...props}
-    ref={ref}
-  >
-    <SwitchPrimitives.Thumb
-      className={cn(
-        "pointer-events-none block h-5 w-5 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
-      )}
-    />
-  </SwitchPrimitives.Root>
-))
-Switch.displayName = SwitchPrimitives.Root.displayName
-
-export { Switch }
+/**
+ * On/off switch: a native <input type="checkbox" role="switch"> (keyboard + form semantics for free).
+ * Every other prop (id, data-testid, aria-*, disabled) is spread onto the <input>.
+ */
+export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function Switch(
+  { checked, onCheckedChange, label, description, className, id, ...rest },
+  ref,
+) {
+  const autoId = React.useId()
+  const inputId = id ?? autoId
+  const descId = description ? `${inputId}-desc` : undefined
+  const control = (
+    <span className={styles.control}>
+      <input
+        ref={ref}
+        id={inputId}
+        type="checkbox"
+        role="switch"
+        className={styles.input}
+        checked={checked}
+        aria-describedby={descId}
+        onChange={(e) => onCheckedChange(e.currentTarget.checked)}
+        {...rest}
+      />
+      <span className={styles.track} aria-hidden="true">
+        <span className={styles.thumb} />
+      </span>
+    </span>
+  )
+  if (!label) return <span className={clsx(styles.bare, className)}>{control}</span>
+  return (
+    <label className={clsx(styles.row, className)} htmlFor={inputId}>
+      <span className={styles.text}>
+        <span className={styles.label}>{label}</span>
+        {description ? (
+          <span id={descId} className={styles.description}>
+            {description}
+          </span>
+        ) : null}
+      </span>
+      {control}
+    </label>
+  )
+})

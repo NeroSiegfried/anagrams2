@@ -1,30 +1,19 @@
-import { NextResponse } from 'next/server'
-import { query } from '@/lib/db'
+/** GET /api/health → liveness + readiness facts for deploys and the benchmark harness (no DB round trip). */
+import { getDictionary } from '@/lib/server/dictionary'
+import { hasDatabase } from '@/lib/server/features'
+import { json } from '@/lib/server/http'
 
-export async function GET() {
-  try {
-    // Test database connection with a simple query
-    const result = await query('SELECT 1 as test')
-    
-    if (result && result.rows && result.rows.length > 0) {
-      return NextResponse.json({ 
-        status: 'ok', 
-        timestamp: new Date().toISOString(),
-        database: 'connected'
-      })
-    } else {
-      return NextResponse.json({ 
-        status: 'error', 
-        message: 'Database query failed',
-        timestamp: new Date().toISOString()
-      }, { status: 500 })
-    }
-  } catch (error) {
-    console.error('Health check failed:', error)
-    return NextResponse.json({ 
-      status: 'error', 
-      message: 'Database connection failed',
-      timestamp: new Date().toISOString()
-    }, { status: 500 })
-  }
-} 
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
+
+export function GET(): Response {
+  const dict = getDictionary().stats
+  const mem = process.memoryUsage()
+  return json({
+    ok: true,
+    dictionary: { version: dict.version, words: dict.words, loadMs: Math.round(dict.loadMs) },
+    database: hasDatabase() ? 'configured' : 'none',
+    uptimeSec: Math.round(process.uptime()),
+    memoryMB: { rss: Math.round(mem.rss / 1e6), heapUsed: Math.round(mem.heapUsed / 1e6) },
+  })
+}

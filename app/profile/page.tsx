@@ -1,5 +1,6 @@
-import { UserProfile } from "@/components/user-profile"
+import { permanentRedirect } from 'next/navigation'
 
-export default function ProfilePage() {
-  return <UserProfile />
+/** v1 profile page (it showed hard-coded mock history). Name and the optional account now live in Settings. */
+export default function ProfileRedirect(): never {
+  permanentRedirect('/settings')
 }

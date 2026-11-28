@@ -1,0 +1,15 @@
+{
+  "name": "anagrams-bench",
+  "private": true,
+  "type": "module",
+  "description": "Benchmark + e2e harness used to measure the v1 (baseline) vs v2 (redesign) app. Uses the system Chrome via Playwright's 'chrome' channel.",
+  "scripts": {
+    "screenshot": "node tools/screenshot.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@electric-sql/pglite": "^0.2.17",
+    "lighthouse": "^12.2.1",
+    "playwright": "^1.48.2"
+  }
+}

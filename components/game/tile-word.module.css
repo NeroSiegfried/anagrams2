@@ -1,0 +1,46 @@
+.word[data-size='sm'] {
+  --tile-max: 36px;
+}
+.word[data-size='md'] {
+  --tile-max: 52px;
+}
+.word[data-size='lg'] {
+  --tile-max: 64px;
+}
+
+/* Decorative: always one row, no 44px minimum. */
+.row {
+  --cols: var(--len) !important;
+  flex-wrap: nowrap;
+}
+
+.cell {
+  flex-shrink: 1;
+}
+
+.word[data-animate='true'] .face {
+  animation: drop-in calc(560ms * var(--motion)) var(--ease-spring) both;
+  animation-delay: calc(var(--i) * 70ms * var(--motion));
+}
+
+/* Slight resting tilt per tile for a hand-placed look. */
+.word[data-animate='true'] .cell:nth-child(odd) .face {
+  rotate: -1.5deg;
+}
+.word[data-animate='true'] .cell:nth-child(3n) .face {
+  rotate: 1.5deg;
+}
+
+@keyframes drop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-60%) rotate(-8deg) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

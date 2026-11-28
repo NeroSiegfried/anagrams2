@@ -1,0 +1,168 @@
+{
+  "version": "7f2fa7b30cfd",
+  "generatedBy": "scripts/build-dictionary.mjs",
+  "pool": {
+    "words": 438355,
+    "byLength": {
+      "3": 2080,
+      "4": 8513,
+      "5": 21188,
+      "6": 41279,
+      "7": 66804,
+      "8": 90641,
+      "9": 104224,
+      "10": 103626
+    },
+    "signatures": 355410
+  },
+  "core": {
+    "words": 22732,
+    "byLength": {
+      "3": 678,
+      "4": 1986,
+      "5": 3075,
+      "6": 4057,
+      "7": 4252,
+      "8": 3775,
+      "9": 2889,
+      "10": 2020
+    }
+  },
+  "bonus": {
+    "words": 415623
+  },
+  "definitions": {
+    "words": 435162,
+    "coverage": 0.993
+  },
+  "excluded": {
+    "blocklist": 856,
+    "slur": 634,
+    "misspelling": 2431,
+    "abbreviation": 1075,
+    "obsolete": 15438,
+    "noDefinition": 708
+  },
+  "baseWords": {
+    "5": 2826,
+    "6": 3668,
+    "7": 3806,
+    "8": 3389,
+    "9": 2578,
+    "10": 1801
+  },
+  "gate": {
+    "5": {
+      "min": 4,
+      "max": 28
+    },
+    "6": {
+      "min": 9,
+      "max": 55
+    },
+    "7": {
+      "min": 16,
+      "max": 103
+    },
+    "8": {
+      "min": 25,
+      "max": 166
+    },
+    "9": {
+      "min": 38,
+      "max": 265
+    },
+    "10": {
+      "min": 56,
+      "max": 363
+    }
+  },
+  "distribution": {
+    "5": {
+      "candidates": 3052,
+      "kept": 2826,
+      "coreAnswersMedian": 10,
+      "coreAnswersP90": 19,
+      "bonusAnswersMedian": 17,
+      "bonusAnswersP90": 29
+    },
+    "6": {
+      "candidates": 4041,
+      "kept": 3668,
+      "coreAnswersMedian": 20,
+      "coreAnswersP90": 38,
+      "bonusAnswersMedian": 42,
+      "bonusAnswersP90": 77
+    },
+    "7": {
+      "candidates": 4241,
+      "kept": 3806,
+      "coreAnswersMedian": 35,
+      "coreAnswersP90": 68,
+      "bonusAnswersMedian": 82,
+      "bonusAnswersP90": 156
+    },
+    "8": {
+      "candidates": 3769,
+      "kept": 3389,
+      "coreAnswersMedian": 56,
+      "coreAnswersP90": 108,
+      "bonusAnswersMedian": 147,
+      "bonusAnswersP90": 282
+    },
+    "9": {
+      "candidates": 2883,
+      "kept": 2578,
+      "coreAnswersMedian": 85,
+      "coreAnswersP90": 167,
+      "bonusAnswersMedian": 263,
+      "bonusAnswersP90": 536
+    },
+    "10": {
+      "candidates": 2017,
+      "kept": 1801,
+      "coreAnswersMedian": 126,
+      "coreAnswersP90": 243,
+      "bonusAnswersMedian": 392,
+      "bonusAnswersP90": 867
+    }
+  },
+  "sources": [
+    {
+      "file": "sources/wiktionary.jsonl.gz",
+      "sha256": "f7a73bfd873aa7ed909e5ccecf403fe75f65eead237278ba09a00929ffe5451f",
+      "licence": "CC BY-SA 4.0 (Wiktionary, via kaikki.org)",
+      "origin": "scripts/fetch-wiktionary.mjs"
+    },
+    {
+      "file": "sources/enable1.txt",
+      "sha256": "3f16130220645692ed49c7134e24a18504c2ca55b3c012f7290e3e77c63b1a89",
+      "licence": "Public domain",
+      "origin": "ENABLE word list (via github.com/dolph/dictionary)"
+    },
+    {
+      "file": "sources/popular.txt",
+      "sha256": "2201768e05382bceb6402cb33ea5a147cc03c83c4271e6237abe9d4ec220bd34",
+      "licence": "CC BY-SA (derived from Wiktionary frequency lists)",
+      "origin": "github.com/dolph/dictionary"
+    },
+    {
+      "file": "sources/ldnoobw-en.txt",
+      "sha256": "af851ecef1d5f212caba17339b12ac39cc2fef7d78c74876f67237644fcee8bd",
+      "licence": "CC BY 4.0",
+      "origin": "github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words"
+    },
+    {
+      "file": "sources/blocklist-extra.txt",
+      "sha256": "961e710d4a7559ed1b6bf8f20cab700efa857d4ae43477b1c433f21eea6574cc",
+      "licence": "project",
+      "origin": "hand-maintained"
+    },
+    {
+      "file": "sources/extra-words.txt",
+      "sha256": "1cd481238165158947c106d895357b3f18cf19517fb5400464a5dadcf79ef06f",
+      "licence": "project",
+      "origin": "hand-maintained"
+    }
+  ]
+}

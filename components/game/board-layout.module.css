@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Board layout (CSS only).
+   The board fills the viewport under the compact game header; it never relies on its parents' heights.
+   Override --board-offset if the page has other chrome above the board.
+   ========================================================================== */
+.board {
+  --board-offset: calc(var(--header-h-game) + var(--safe-top));
+  --gap: 10px;
+  position: relative;
+  inline-size: 100%;
+  block-size: calc(100vh - var(--board-offset));
+  block-size: calc(100dvh - var(--board-offset));
+  min-block-size: 30rem;
+  margin-inline: auto;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  block-size: 100%;
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  padding:
+    var(--gap) max(var(--gutter), var(--safe-right)) max(var(--space-3), var(--safe-bottom))
+    max(var(--gutter), var(--safe-left));
+  transition:
+    filter var(--dur-slow) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out);
+}
+
+/* Status row: the first child (timer) stretches, the rest (score, buttons) keep their size. */
+.status {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+  min-block-size: 48px;
+}
+.status > :first-child {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.side {
+  display: contents;
+}
+
+.words {
+  flex: 1 1 auto;
+  min-block-size: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  /* Its size comes from the board, never from the words inside: adding a word lays out this box only. */
+  contain: strict;
+}
+.words > * {
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
+/* Fixed-height row; a new message never re-lays out the board. */
+.feedback {
+  contain: layout style;
+}
+
+/* Thumb zone */
+.play {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block-start: auto;
+}
+
+.entry {
+  margin-block-end: 4px;
+}
+
+.controls {
+  margin-block-start: 4px;
+}
+
+/* ---- Overlay (countdown, paused, waiting) -------------------------------------------------------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: radial-gradient(70% 60% at 50% 45%, rgb(var(--felt-700) / 0.55), rgb(var(--felt-950) / 0.35));
+  animation: overlay-in var(--dur-base) var(--ease-out) both;
+}
+
+.board[data-concealed='true'] .table {
+  filter: blur(10px) saturate(0.6);
+  opacity: 0.35;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---- Phones in landscape: two columns, play area on the right ------------------------------------ */
+@media (orientation: landscape) and (max-height: 540px) {
+  .table {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      'status play'
+      'side play';
+    column-gap: calc(var(--gutter) * 1.5);
+    row-gap: var(--gap);
+    max-inline-size: 64rem;
+  }
+  .status {
+    grid-area: status;
+  }
+  .side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-block-size: 0;
+  }
+  .play {
+    grid-area: play;
+    align-self: center;
+    margin: 0;
+  }
+  .board {
+    min-block-size: 18rem;
+  }
+}
+
+/* ---- Desktop / large tablets: railed felt table + side panel -------------------------------------- */
+@media (min-width: 960px) and (min-height: 600px) {
+  .board {
+    --gap: 16px;
+  }
+  .table {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      'status side'
+      'play side';
+    column-gap: 28px;
+    row-gap: 20px;
+    max-inline-size: 68rem;
+    padding-block: 24px 32px;
+  }
+  .status {
+    grid-area: status;
+    padding: 12px 20px;
+    border-radius: var(--radius-lg);
+    background: rgb(var(--felt-950) / 0.35);
+    box-shadow: inset 0 0 0 1px rgb(var(--line) / 0.1);
+  }
+  .side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-block-size: 0;
+    padding: 18px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, rgb(var(--felt-700) / 0.5), rgb(var(--felt-800) / 0.7));
+    border: 1px solid rgb(var(--line) / 0.12);
+    box-shadow: var(--shadow-panel);
+  }
+  .side:not(:has(> *)) {
+    display: none;
+  }
+  .play {
+    grid-area: play;
+    align-self: stretch;
+    justify-content: center;
+    gap: 14px;
+    position: relative;
+    margin: 0;
+    padding: clamp(24px, 3vw, 40px);
+    border: 14px solid transparent;
+    border-radius: 36px;
+    background:
+      var(--noise) padding-box,
+      radial-gradient(120% 90% at 50% 30%, rgb(var(--felt-600)), rgb(var(--felt-800)) 75%) padding-box,
+      var(--grain) border-box,
+      linear-gradient(180deg, rgb(var(--wood-400)) 0%, rgb(var(--wood-600)) 30%, rgb(var(--wood-700)) 70%, rgb(var(--wood-800)) 100%)
+        border-box;
+    background-size: var(--noise-size), auto, var(--grain-size), auto;
+    background-blend-mode: multiply, normal, normal, normal;
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.45),
+      inset 0 16px 34px -16px rgb(0 0 0 / 0.7),
+      0 0 0 1px rgb(var(--wood-800)),
+      0 1px 0 1px rgb(255 255 255 / 0.12),
+      0 28px 60px -26px rgb(0 0 0 / 0.85);
+    --tile-max: 84px;
+  }
+  /* Brass pinstripe just inside the rail. */
+  .play::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 24px;
+    border: 1px solid rgb(var(--brass-300) / 0.28);
+    pointer-events: none;
+  }
+  .opponents ul {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .entry {
+    margin-block-end: 10px;
+  }
+  .controls {
+    margin-block-start: 10px;
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

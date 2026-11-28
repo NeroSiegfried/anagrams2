@@ -1,0 +1,60 @@
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  margin-inline: auto;
+}
+
+.controls .clear,
+.controls .submit {
+  --btn-h: 52px;
+  inline-size: 100%;
+}
+
+.controls .shuffle {
+  --btn-h: 52px;
+  border-radius: var(--radius-pill);
+}
+.controls .shuffle svg {
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.controls .submit {
+  font-size: var(--text-lg);
+}
+
+.enterIcon {
+  opacity: 0.7;
+}
+
+.kbd {
+  display: none;
+}
+
+/* Desktop: show the keyboard shortcut hints. */
+@media (hover: hover) and (pointer: fine) {
+  .kbd {
+    display: inline-block;
+    margin-inline-start: 0.25rem;
+    padding: 0.1em 0.4em;
+    border-radius: var(--radius-xs);
+    background: rgb(var(--felt-950) / 0.45);
+    box-shadow: inset 0 -1px 0 rgb(var(--line) / 0.25);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    color: rgb(var(--cream-200));
+  }
+}
+
+@media (max-width: 359.98px) {
+  .controls {
+    gap: var(--space-2);
+  }
+  .controls .clear svg {
+    display: none;
+  }
+}

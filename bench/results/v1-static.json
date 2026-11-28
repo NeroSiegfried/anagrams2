@@ -1,0 +1,45 @@
+{
+  "dir": "C:/Users/VICTOR NABASU/AppData/Local/Temp/claude/c--Users-VICTOR-NABASU-Documents-Projects-anagrams2/487499ed-69fc-4376-97b6-f91df329711c/scratchpad/baseline",
+  "sourceFiles": 138,
+  "sourceLines": 15420,
+  "largestFiles": [
+    {
+      "file": "lib/word-service.ts",
+      "loc": 1359
+    },
+    {
+      "file": "components/game-board.tsx",
+      "loc": 1281
+    },
+    {
+      "file": "app/play/multiplayer/[gameId]/lobby/page.tsx",
+      "loc": 879
+    },
+    {
+      "file": "components/ui/sidebar.tsx",
+      "loc": 709
+    },
+    {
+      "file": "components/multiplayer-lobby.tsx",
+      "loc": 433
+    }
+  ],
+  "inlineStyleObjects": 16,
+  "visualInlineStyles": 13,
+  "hexColorsInComponents": 32,
+  "importantInCss": 18,
+  "cssFiles": 2,
+  "cssLines": 440,
+  "anyTypes": 49,
+  "consoleCalls": 338,
+  "testFiles": 0,
+  "testCases": 0,
+  "dependencies": 57,
+  "devDependencies": 6,
+  "apiRoutes": 33,
+  "lockfiles": [
+    "package-lock.json",
+    "pnpm-lock.yaml"
+  ],
+  "typeCheckDuringBuild": false
+}

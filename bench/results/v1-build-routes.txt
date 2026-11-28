@@ -1,0 +1,53 @@
+Route (app)                              Size     First Load JS
+┌ ○ /                                    2.81 kB         176 kB
+├ ○ /_not-found                          873 B            88 kB
+├ ○ /anagrams                            386 B           196 kB
+├ ƒ /api/auth/login                      0 B                0 B
+├ ƒ /api/auth/logout                     0 B                0 B
+├ ƒ /api/auth/preferences                0 B                0 B
+├ ƒ /api/auth/session                    0 B                0 B
+├ ƒ /api/auth/signup                     0 B                0 B
+├ ƒ /api/auth/user                       0 B                0 B
+├ ƒ /api/cleanup                         0 B                0 B
+├ ƒ /api/debug/refresh                   0 B                0 B
+├ ƒ /api/dictionary                      0 B                0 B
+├ ƒ /api/games                           0 B                0 B
+├ ƒ /api/games/[id]                      0 B                0 B
+├ ƒ /api/games/[id]/kick                 0 B                0 B
+├ ƒ /api/games/[id]/leave                0 B                0 B
+├ ƒ /api/games/[id]/lobby                0 B                0 B
+├ ƒ /api/games/[id]/new-round            0 B                0 B
+├ ƒ /api/games/[id]/ready                0 B                0 B
+├ ƒ /api/games/[id]/settings             0 B                0 B
+├ ƒ /api/games/[id]/start                0 B                0 B
+├ ƒ /api/games/[id]/submit-word          0 B                0 B
+├ ƒ /api/games/[id]/submit-words-batch   0 B                0 B
+├ ƒ /api/games/[id]/update-score         0 B                0 B
+├ ƒ /api/games/create                    0 B                0 B
+├ ƒ /api/games/join                      0 B                0 B
+├ ƒ /api/games/public                    0 B                0 B
+├ ƒ /api/health                          0 B                0 B
+├ ƒ /api/leaderboard                     0 B                0 B
+├ ƒ /api/populate-dictionary             0 B                0 B
+├ ƒ /api/possible-words                  0 B                0 B
+├ ƒ /api/random-word                     0 B                0 B
+├ ƒ /api/scores                          0 B                0 B
+├ ƒ /api/seed-words                      0 B                0 B
+├ ○ /api/socket                          0 B                0 B
+├ ○ /api/test                            0 B                0 B
+├ ƒ /api/validate-word                   0 B                0 B
+├ ○ /play                                190 B           196 kB
+├ ○ /play/multiplayer                    4.19 kB         177 kB
+├ ƒ /play/multiplayer/[gameId]           190 B           196 kB
+├ ƒ /play/multiplayer/[gameId]/lobby     5.86 kB         183 kB
+├ ○ /profile                             2.88 kB         176 kB
+├ ○ /settings                            3.78 kB         181 kB
+└ ƒ /words/[word]                        2.01 kB         182 kB
++ First Load JS shared by all            87.1 kB
+  ├ chunks/117-ccffdf8464b09c96.js       31.6 kB
+  ├ chunks/fd9d1056-e91c955ab5bf966f.js  53.6 kB
+  └ other shared chunks (total)          1.9 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

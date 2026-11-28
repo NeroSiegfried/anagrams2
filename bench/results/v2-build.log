@@ -1,0 +1,54 @@
+  ▲ Next.js 14.2.35
+  - Experiments (use with caution):
+    · instrumentationHook
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/12) ...
+   Generating static pages (3/12) 
+   Generating static pages (6/12) 
+   Generating static pages (9/12) 
+ ✓ Generating static pages (12/12)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    1.36 kB        97.4 kB
+├ ○ /_not-found                          722 B            88 kB
+├ ○ /anagrams                            149 B          87.4 kB
+├ ƒ /api/auth/login                      0 B                0 B
+├ ƒ /api/auth/logout                     0 B                0 B
+├ ƒ /api/auth/signup                     0 B                0 B
+├ ƒ /api/health                          0 B                0 B
+├ ƒ /api/leaderboard                     0 B                0 B
+├ ƒ /api/me                              0 B                0 B
+├ ƒ /api/puzzle                          0 B                0 B
+├ ƒ /api/rooms                           0 B                0 B
+├ ƒ /api/rooms/[code]                    0 B                0 B
+├ ƒ /api/rooms/[code]/actions            0 B                0 B
+├ ƒ /api/rooms/[code]/events             0 B                0 B
+├ ƒ /api/rooms/[code]/join               0 B                0 B
+├ ƒ /api/solo/results                    0 B                0 B
+├ ƒ /api/words/[word]                    0 B                0 B
+├ ○ /dev/gallery                         8.97 kB         118 kB
+├ ○ /dev/gallery/board                   2.76 kB         112 kB
+├ ○ /dev/gallery/landing                 1.37 kB        97.4 kB
+├ ○ /play                                4.9 kB          125 kB
+├ ○ /play/multiplayer                    4.27 kB         113 kB
+├ ƒ /play/multiplayer/[code]             4.62 kB         129 kB
+├ ƒ /play/multiplayer/[code]/lobby       149 B          87.4 kB
+├ ○ /profile                             149 B          87.4 kB
+├ ○ /settings                            4.72 kB         106 kB
+└ ƒ /words/[word]                        149 B          87.4 kB
++ First Load JS shared by all            87.3 kB
+  ├ chunks/117-e5eaaee8bafd2a7c.js       31.7 kB
+  ├ chunks/fd9d1056-441956534fdd6842.js  53.6 kB
+  └ other shared chunks (total)          1.91 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,694 @@
+{
+  "meta": {
+    "target": "v1",
+    "base": "http://localhost:3200",
+    "updatedAt": "2026-10-10T01:09:54.244Z",
+    "node": "v22.23.2"
+  },
+  "coldLoad": {
+    "profile": "mobile: 390x844, 4x CPU, 80ms RTT, 10/3 Mbps",
+    "runs": 5,
+    "timeToPlayableMs": {
+      "n": 5,
+      "min": 1146,
+      "p50": 1207,
+      "p95": 1227,
+      "max": 1227,
+      "mean": 1195
+    },
+    "ttfbMs": {
+      "n": 5,
+      "min": 2.5,
+      "p50": 2.9,
+      "p95": 3.9,
+      "max": 3.9,
+      "mean": 3.1
+    },
+    "fcpMs": {
+      "n": 5,
+      "min": 388,
+      "p50": 420,
+      "p95": 492,
+      "max": 492,
+      "mean": 431.2
+    },
+    "lcpMs": {
+      "n": 5,
+      "min": 388,
+      "p50": 420,
+      "p95": 492,
+      "max": 492,
+      "mean": 431.2
+    },
+    "cls": 0.0007,
+    "jsTransferKB": 207.2,
+    "jsFiles": 14,
+    "requestsUntilPlayable": 22,
+    "apiCallsBeforePlayable": [
+      "/api/random-word",
+      "/api/possible-words"
+    ],
+    "commitsDuringLoad": 8,
+    "longTasksDuringLoad": 5,
+    "samples": [
+      {
+        "playableMs": 1146,
+        "requestsUntilPlayable": 22,
+        "bytesUntilPlayable": 283123,
+        "apiCalls": [
+          "/api/random-word",
+          "/api/possible-words"
+        ],
+        "ttfb": 3.5,
+        "domContentLoaded": 275,
+        "load": 621.5999999977648,
+        "fcp": 388,
+        "lcp": 388,
+        "cls": 0.0006553519255390282,
+        "jsBytes": 212187,
+        "jsFiles": 14,
+        "longTasks": {
+          "count": 4,
+          "total": 495
+        },
+        "commits": 7
+      },
+      {
+        "playableMs": 1176,
+        "requestsUntilPlayable": 22,
+        "bytesUntilPlayable": 283063,
+        "apiCalls": [
+          "/api/random-word",
+          "/api/possible-words"
+        ],
+        "ttfb": 2.600000001490116,
+        "domContentLoaded": 441.30000000074506,
+        "load": 663.5,
+        "fcp": 452,
+        "lcp": 452,
+        "cls": 0.0005467209834425586,
+        "jsBytes": 212187,
+        "jsFiles": 14,
+        "longTasks": {
+          "count": 5,
+          "total": 538
+        },
+        "commits": 8
+      },
+      {
+        "playableMs": 1219,
+        "requestsUntilPlayable": 22,
+        "bytesUntilPlayable": 282980,
+        "apiCalls": [
+          "/api/random-word",
+          "/api/possible-words"
+        ],
+        "ttfb": 2.899999998509884,
+        "domContentLoaded": 496.79999999701977,
+        "load": 703.1999999992549,
+        "fcp": 492,
+        "lcp": 492,
+        "cls": 0.0005467209834425586,
+        "jsBytes": 212187,
+        "jsFiles": 14,
+        "longTasks": {
+          "count": 5,
+          "total": 557
+        },
+        "commits": 8
+      },
+      {
+        "playableMs": 1207,
+        "requestsUntilPlayable": 22,
+        "bytesUntilPlayable": 283297,
+        "apiCalls": [
+          "/api/random-word",
+          "/api/possible-words"
+        ],
+        "ttfb": 3.900000002235174,
+        "domContentLoaded": 309,
+        "load": 645,
+        "fcp": 420,
+        "lcp": 420,
+        "cls": 0.0006949183876925841,
+        "jsBytes": 212187,
+        "jsFiles": 14,
+        "longTasks": {
+          "count": 6,
+          "total": 608
+        },
+        "commits": 8
+      },
+      {
+        "playableMs": 1227,
+        "requestsUntilPlayable": 22,
+        "bytesUntilPlayable": 283306,
+        "apiCalls": [
+          "/api/random-word",
+          "/api/possible-words"
+        ],
+        "ttfb": 2.5,
+        "domContentLoaded": 288.29999999701977,
+        "load": 684.2999999970198,
+        "fcp": 404,
+        "lcp": 404,
+        "cls": 0.0007088703170327572,
+        "jsBytes": 212187,
+        "jsFiles": 14,
+        "longTasks": {
+          "count": 5,
+          "total": 536
+        },
+        "commits": 8
+      }
+    ]
+  },
+  "interaction": {
+    "profile": "mobile: 390x844, 4x CPU",
+    "rounds": 3,
+    "taps": 94,
+    "submits": 23,
+    "inputToNextFrameMs": {
+      "n": 117,
+      "min": 12.2,
+      "p50": 21.7,
+      "p95": 46.9,
+      "max": 132.1,
+      "mean": 26.8
+    },
+    "commitsPerAction": 2.96,
+    "scoreCorrect": true,
+    "idle": {
+      "seconds": 30,
+      "commitsPerSecond": 2.17,
+      "longTasks": 0,
+      "requests": 0
+    },
+    "requestsWhilePlayingByUrl": [
+      {
+        "/favicon.ico": 1
+      },
+      {
+        "/favicon.ico": 1
+      },
+      {
+        "/favicon.ico": 1
+      }
+    ],
+    "perRound": [
+      {
+        "profile": "mobile: 390x844, 4x CPU",
+        "letters": "ileggn",
+        "wordsSubmitted": [
+          "leggin",
+          "niggle",
+          "gien",
+          "gleg",
+          "glen",
+          "lien"
+        ],
+        "invalidSubmitted": [
+          "iel",
+          "lge"
+        ],
+        "taps": 34,
+        "submits": 8,
+        "inputToNextFrameMs": {
+          "n": 42,
+          "min": 13.6,
+          "p50": 21.7,
+          "p95": 40.1,
+          "max": 132.1,
+          "mean": 26.9
+        },
+        "commitsWhilePlaying": 124,
+        "commitsPerAction": 2.95,
+        "requestsWhilePlaying": 1,
+        "requestsWhilePlayingByUrl": {
+          "/favicon.ico": 1
+        },
+        "scoreShown": 5200,
+        "scoreExpected": 5200,
+        "scoreCorrect": true,
+        "activeSeconds": 14.2,
+        "idle": {
+          "seconds": 10,
+          "commitsPerSecond": 1.8,
+          "longTasks": 0,
+          "requests": 0,
+          "bytes": 0
+        }
+      },
+      {
+        "profile": "mobile: 390x844, 4x CPU",
+        "letters": "oejbbr",
+        "wordsSubmitted": [
+          "jobber",
+          "bore",
+          "robe",
+          "bob",
+          "bro"
+        ],
+        "invalidSubmitted": [
+          "oje",
+          "ebj"
+        ],
+        "taps": 26,
+        "submits": 7,
+        "inputToNextFrameMs": {
+          "n": 33,
+          "min": 12.2,
+          "p50": 18.8,
+          "p95": 45.7,
+          "max": 104.2,
+          "mean": 25.9
+        },
+        "commitsWhilePlaying": 98,
+        "commitsPerAction": 2.97,
+        "requestsWhilePlaying": 1,
+        "requestsWhilePlayingByUrl": {
+          "/favicon.ico": 1
+        },
+        "scoreShown": 2800,
+        "scoreExpected": 2800,
+        "scoreCorrect": true,
+        "activeSeconds": 11.6,
+        "idle": {
+          "seconds": 10,
+          "commitsPerSecond": 2.5,
+          "longTasks": 0,
+          "requests": 0,
+          "bytes": 0
+        }
+      },
+      {
+        "profile": "mobile: 390x844, 4x CPU",
+        "letters": "noredw",
+        "wordsSubmitted": [
+          "downer",
+          "wonder",
+          "doer",
+          "done",
+          "dore",
+          "down"
+        ],
+        "invalidSubmitted": [
+          "nro",
+          "oer"
+        ],
+        "taps": 34,
+        "submits": 8,
+        "inputToNextFrameMs": {
+          "n": 42,
+          "min": 13.4,
+          "p50": 23.1,
+          "p95": 46.9,
+          "max": 99,
+          "mean": 27.4
+        },
+        "commitsWhilePlaying": 124,
+        "commitsPerAction": 2.95,
+        "requestsWhilePlaying": 1,
+        "requestsWhilePlayingByUrl": {
+          "/favicon.ico": 1
+        },
+        "scoreShown": 5200,
+        "scoreExpected": 5200,
+        "scoreCorrect": true,
+        "activeSeconds": 14.3,
+        "idle": {
+          "seconds": 10,
+          "commitsPerSecond": 2.2,
+          "longTasks": 0,
+          "requests": 0,
+          "bytes": 0
+        }
+      }
+    ]
+  },
+  "puzzleApi": {
+    "dbRtt0ms": {
+      "runs": 40,
+      "httpRequestsPerPuzzle": 2,
+      "sequentialRoundTripsPerPuzzle": 2,
+      "latencyMs": {
+        "n": 40,
+        "min": 30.3,
+        "p50": 46.5,
+        "p95": 56.8,
+        "max": 64.4,
+        "mean": 46.9
+      },
+      "responseBytes": {
+        "n": 40,
+        "min": 213,
+        "p50": 1676,
+        "p95": 6474,
+        "max": 8495,
+        "mean": 2042.7
+      },
+      "answersPerPuzzle": {
+        "n": 40,
+        "min": 7,
+        "p50": 61,
+        "p95": 234,
+        "max": 309,
+        "mean": 74.2
+      },
+      "dbStatementsPerPuzzle": 2,
+      "dbTimePerPuzzleMs": 24.3
+    },
+    "dbRtt20ms": {
+      "runs": 40,
+      "httpRequestsPerPuzzle": 2,
+      "sequentialRoundTripsPerPuzzle": 2,
+      "latencyMs": {
+        "n": 40,
+        "min": 91.3,
+        "p50": 108.1,
+        "p95": 121.6,
+        "max": 125.4,
+        "mean": 107.4
+      },
+      "responseBytes": {
+        "n": 40,
+        "min": 164,
+        "p50": 1626,
+        "p95": 6141,
+        "max": 7256,
+        "mean": 2218.2
+      },
+      "answersPerPuzzle": {
+        "n": 40,
+        "min": 5,
+        "p50": 59,
+        "p95": 223,
+        "max": 266,
+        "mean": 80.7
+      },
+      "dbStatementsPerPuzzle": 2,
+      "dbTimePerPuzzleMs": 76.9
+    },
+    "cacheControl": null
+  },
+  "multiplayer": {
+    "windowSeconds": 20,
+    "lobby": {
+      "host": {
+        "requestsPerMin": 60,
+        "kbPerMin": 59.4,
+        "byUrl": {
+          "/api/games/678e7fb8-7c18-4e0f-b7ab-726a7150fe42/lobby": 20
+        }
+      },
+      "guest": {
+        "requestsPerMin": 60,
+        "kbPerMin": 59.4,
+        "byUrl": {
+          "/api/games/678e7fb8-7c18-4e0f-b7ab-726a7150fe42/lobby": 20
+        }
+      },
+      "dbStatementsPerMin": 366
+    },
+    "inRoundIdle": {
+      "host": {
+        "requestsPerMin": 30,
+        "kbPerMin": 34.6,
+        "byUrl": {
+          "/api/games/678e7fb8-7c18-4e0f-b7ab-726a7150fe42/lobby": 10
+        }
+      },
+      "guest": {
+        "requestsPerMin": 30,
+        "kbPerMin": 34.6,
+        "byUrl": {
+          "/api/games/678e7fb8-7c18-4e0f-b7ab-726a7150fe42/lobby": 10
+        }
+      },
+      "dbStatementsPerMin": 180,
+      "guestReactCommitsPerSec": 1.35
+    },
+    "propagation": {
+      "wordsSubmitted": [
+        "zither",
+        "hertz",
+        "ither",
+        "their",
+        "heir",
+        "hire",
+        "rite",
+        "ritz",
+        "thir",
+        "tier"
+      ],
+      "scoreChangesSeenByGuest": 10,
+      "missed": 0,
+      "hostSubmitToGuestScreenMs": {
+        "n": 10,
+        "min": 287,
+        "p50": 1842,
+        "p95": 3000,
+        "max": 3000,
+        "mean": 1609.7
+      },
+      "samplesMs": [
+        566,
+        2350,
+        1179,
+        3000,
+        1842,
+        718,
+        2572,
+        1435,
+        287,
+        2148
+      ],
+      "hostRequestsPerMinWhilePlaying": 47.6,
+      "hostRequestsByUrl": {
+        "/favicon.ico": 1,
+        "/api/games/678e7fb8-7c18-4e0f-b7ab-726a7150fe42/lobby": 22,
+        "/api/games/678e7fb8-7c18-4e0f-b7ab-726a7150fe42/update-score": 10
+      },
+      "dbStatementsPerMinWhilePlaying": 219.1
+    }
+  },
+  "integrity": {
+    "results": [
+      {
+        "test": "change room settings with no identity",
+        "vulnerable": true,
+        "detail": "PATCH /settings → 200"
+      },
+      {
+        "test": "start the game as the host (spoofed id)",
+        "vulnerable": true,
+        "detail": "POST /start {userId: host} from guest → 200"
+      },
+      {
+        "test": "answers visible to players during the round",
+        "vulnerable": true,
+        "detail": "32 answers (≥4 letters) in plaintext in GET /lobby; valid_words has 50 entries"
+      },
+      {
+        "test": "score points with a non-word",
+        "vulnerable": true,
+        "detail": "\"qzxqzx\" → HTTP 500, score 0 → 2000"
+      },
+      {
+        "test": "score the same word twice (replay)",
+        "vulnerable": true,
+        "detail": "\"apneas\" ×2 → +4000 (one word is worth 2000)"
+      },
+      {
+        "test": "change another player's score",
+        "vulnerable": true,
+        "detail": "guest sends {userId: host} → host score 0 → 2000"
+      },
+      {
+        "test": "score after the round has ended",
+        "vulnerable": true,
+        "detail": "2 s round, submit at +4 s → HTTP 500, score 0 → 300"
+      }
+    ],
+    "vulnerable": 7,
+    "total": 7
+  },
+  "axe": {
+    "pages": [
+      {
+        "page": "landing",
+        "violations": 4,
+        "nodes": 20,
+        "critical": 1,
+        "serious": 1,
+        "rules": [
+          "button-name (critical, 1)",
+          "color-contrast (serious, 7)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 11)"
+        ]
+      },
+      {
+        "page": "solo (in round)",
+        "violations": 3,
+        "nodes": 10,
+        "critical": 1,
+        "serious": 0,
+        "rules": [
+          "button-name (critical, 4)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 5)"
+        ]
+      },
+      {
+        "page": "multiplayer hub",
+        "violations": 3,
+        "nodes": 10,
+        "critical": 1,
+        "serious": 0,
+        "rules": [
+          "button-name (critical, 1)",
+          "landmark-one-main (moderate, 1)",
+          "region (moderate, 8)"
+        ]
+      },
+      {
+        "page": "lobby",
+        "violations": 7,
+        "nodes": 15,
+        "critical": 1,
+        "serious": 2,
+        "rules": [
+          "aria-allowed-role (minor, 1)",
+          "aria-hidden-focus (serious, 2)",
+          "button-name (critical, 2)",
+          "landmark-one-main (moderate, 1)",
+          "list (serious, 1)",
+          "page-has-heading-one (moderate, 1)",
+          "region (moderate, 7)"
+        ]
+      }
+    ],
+    "totalViolations": 17,
+    "totalNodes": 55
+  },
+  "flows": {
+    "flows": [
+      {
+        "flow": "Start a solo round from the landing page",
+        "actions": 1,
+        "steps": [
+          "click: Play Now"
+        ],
+        "seconds": 0.16,
+        "account": false
+      },
+      {
+        "flow": "Create a private room and copy the invite",
+        "actions": 12,
+        "steps": [
+          "click: open menu",
+          "click: Sign Up",
+          "type: username",
+          "type: email",
+          "type: password",
+          "type: confirm password",
+          "click: submit sign-up",
+          "click: open menu",
+          "click: Multiplayer",
+          "click: switch to private",
+          "click: Create Game",
+          "click: Copy code"
+        ],
+        "account": true,
+        "invite": "code (UUID)"
+      },
+      {
+        "flow": "Join a friend's room from the invite (new visitor)",
+        "actions": 11,
+        "steps": [
+          "click: open menu",
+          "click: Sign Up",
+          "type: username",
+          "type: email",
+          "type: password",
+          "type: confirm password",
+          "click: submit sign-up",
+          "click: open menu",
+          "click: Multiplayer",
+          "type: paste game code",
+          "click: Join"
+        ],
+        "account": true
+      },
+      {
+        "flow": "Keyboard only: type a word and submit",
+        "actions": 7,
+        "worked": true,
+        "detail": "valkyr → score 0 → 2000"
+      },
+      {
+        "flow": "Keyboard reachability (Tab ×40 on the solo board)",
+        "tabStops": 15,
+        "rackTilesReachable": "0/6",
+        "withVisibleFocus": "15/15",
+        "stops": [
+          "a \"Anagrams\"",
+          "a \"Home\"",
+          "button \"Home\"",
+          "a \"Play\"",
+          "button \"Play\"",
+          "a \"Multiplayer\"",
+          "button \"Multiplayer\"",
+          "button \"Settings\"",
+          "button \"Login\"",
+          "button \"Sign Up\"",
+          "button \"\"",
+          "button \"\"",
+          "button \"\"",
+          "li \"Word found!+2000 points\"",
+          "button \"\""
+        ]
+      }
+    ]
+  },
+  "lighthouse": {
+    "config": "Lighthouse 12 default (mobile, simulated Slow 4G, 4x CPU)",
+    "/": {
+      "runs": 3,
+      "performance": 94,
+      "accessibility": 94,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 756.7,
+      "lcpMs": 3016.7,
+      "tbtMs": 97,
+      "cls": 0,
+      "speedIndexMs": 2052.2,
+      "scriptKB": 219.1
+    },
+    "/play": {
+      "runs": 3,
+      "performance": 96,
+      "accessibility": 93,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcpMs": 1208.2,
+      "lcpMs": 2708.2,
+      "tbtMs": 109,
+      "cls": 0,
+      "speedIndexMs": 1211.5,
+      "scriptKB": 210.6
+    }
+  },
+  "screens": {
+    "shots": [
+      "C:\\Users\\VICTOR NABASU\\Documents\\Projects\\anagrams2\\docs\\redesign\\shots\\v1\\bench-landing-mobile.png",
+      "C:\\Users\\VICTOR NABASU\\Documents\\Projects\\anagrams2\\docs\\redesign\\shots\\v1\\bench-solo-mobile.png",
+      "C:\\Users\\VICTOR NABASU\\Documents\\Projects\\anagrams2\\docs\\redesign\\shots\\v1\\bench-hub-mobile.png",
+      "C:\\Users\\VICTOR NABASU\\Documents\\Projects\\anagrams2\\docs\\redesign\\shots\\v1\\bench-landing-desktop.png",
+      "C:\\Users\\VICTOR NABASU\\Documents\\Projects\\anagrams2\\docs\\redesign\\shots\\v1\\bench-solo-desktop.png",
+      "C:\\Users\\VICTOR NABASU\\Documents\\Projects\\anagrams2\\docs\\redesign\\shots\\v1\\bench-hub-desktop.png"
+    ]
+  }
+}

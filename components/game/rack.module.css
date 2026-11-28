@@ -1,0 +1,31 @@
+.rack {
+  padding-block: 2px;
+}
+
+/* The tile lifts out of its socket toward the entry row when used, and drops back when returned. */
+.tile > .face {
+  /* Compositor-only: transform + opacity. */
+  transition:
+    transform calc(var(--dur-fast) * var(--motion)) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.tile > .face[data-gone='true'],
+.tile:hover > .face[data-gone='true'],
+.tile:active > .face[data-gone='true'] {
+  opacity: 0;
+  transform: translateY(calc(-40% * var(--motion))) scale(calc(1 - 0.2 * var(--motion)));
+  pointer-events: none;
+}
+
+/* Used tile = empty socket with a faint letter; it can be pressed to return the letter. */
+.tile[data-used='true']:not(:disabled):active > span:first-child {
+  background: rgb(var(--felt-950) / 0.75);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile[data-used='true']:not(:disabled):hover > span:first-child {
+    box-shadow:
+      var(--shadow-felt-inset),
+      inset 0 0 0 1px rgb(var(--brass-300) / 0.35);
+  }
+}

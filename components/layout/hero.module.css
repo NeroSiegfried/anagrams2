@@ -1,0 +1,97 @@
+.hero {
+  inline-size: 100%;
+  max-inline-size: 52rem;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 40px) var(--gutter) 0;
+}
+
+.table {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 2.4vw, 22px);
+  text-align: center;
+  padding-block: clamp(8px, 3vw, 24px);
+}
+
+.word {
+  max-inline-size: 36rem;
+}
+
+.title {
+  margin: 0;
+  max-inline-size: 18ch;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: var(--text-4xl);
+  line-height: 1.05;
+  color: rgb(var(--cream-50));
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+}
+
+.lead {
+  margin: 0;
+  max-inline-size: 38ch;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: rgb(var(--cream-200));
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  inline-size: min(100%, 24rem);
+  margin-block-start: 6px;
+}
+.actions > * {
+  inline-size: 100%;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: rgb(var(--cream-200));
+}
+.note a {
+  color: rgb(var(--brass-300));
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+/* Text renders immediately (no entrance animation: it would delay Largest Contentful Paint);
+   only the decorative tiles drop in. */
+
+/* From 640px: the felt table with its wooden rail; actions side by side. */
+@media (min-width: 640px) {
+  .table {
+    padding: clamp(28px, 5vw, 56px) clamp(24px, 5vw, 64px) clamp(32px, 5vw, 56px);
+    border: 12px solid transparent;
+    border-radius: 40px;
+    background:
+      var(--noise) padding-box,
+      radial-gradient(120% 100% at 50% 0%, rgb(var(--felt-600)), rgb(var(--felt-800)) 72%) padding-box,
+      var(--grain) border-box,
+      linear-gradient(180deg, rgb(var(--wood-400)), rgb(var(--wood-600)) 30%, rgb(var(--wood-700)) 70%, rgb(var(--wood-800)))
+        border-box;
+    background-size: var(--noise-size), auto, var(--grain-size), auto;
+    background-blend-mode: multiply, normal, normal, normal;
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.45),
+      inset 0 18px 40px -18px rgb(0 0 0 / 0.7),
+      0 0 0 1px rgb(var(--wood-800)),
+      0 30px 70px -30px rgb(0 0 0 / 0.85);
+  }
+  .table::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border-radius: 28px;
+    border: 1px solid rgb(var(--brass-300) / 0.28);
+    pointer-events: none;
+  }
+  .actions {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    inline-size: min(100%, 32rem);
+  }
+}

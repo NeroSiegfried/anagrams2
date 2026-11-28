@@ -1,0 +1,22 @@
+# Words the game must always accept AND count toward a puzzle's word total, whatever the other sources say.
+# Use it for local vocabulary Wiktionary lacks or mislabels. One word per line, a–z, 3–10 letters.
+# Lines starting with # are comments. Run `npm run build:dict` after editing.
+#
+# Words Wiktionary labels "Nigeria" already count without being listed here (nyash, wahala, japa, danfo, akara,
+# buka, tokunbo, okada, moimoi, alhaji, …). Every other accepted word is a bonus word: it scores, but doesn't count
+# toward the total or show as missed. List a word here to make it count.
+
+# Nigerian food, dress and everyday words that Wiktionary doesn't label "Nigeria" (so they'd only be bonus words).
+abeg
+agbada
+amala
+egusi
+eba
+garri
+gari
+jollof
+oga
+pikin
+sabi
+suya
+waka

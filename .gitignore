@@ -18,6 +18,7 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -25,3 +26,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# per-agent / per-run Next.js build dirs (NEXT_DIST_DIR)
+/.next-*/
+
+# bench harness
+/bench/node_modules
+/bench/.tmp
+
+# Wiktionary download cache (scripts/fetch-wiktionary.mjs, ~520 MB)
+/data/dictionary/.cache

@@ -22,6 +22,15 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next-perf/types/**/*.ts",
+    ".next-ux/types/**/*.ts",
+    ".next-ui/types/**/*.ts",
+    ".next-bench/types/**/*.ts"
+  ],
+  "exclude": ["node_modules", "bench"]
 }

@@ -1,0 +1,102 @@
+.fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-block-end: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: rgb(var(--cream-200));
+}
+
+.track {
+  /* Always one row: options share the width equally (7 options fit a 320px card at ~42px each). */
+  display: grid;
+  grid-template-columns: repeat(var(--count, 4), minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: rgb(var(--felt-950) / 0.6);
+  box-shadow:
+    var(--shadow-felt-inset),
+    inset 0 0 0 1px rgb(var(--line) / 0.14);
+}
+
+.item {
+  position: relative;
+  display: grid;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segment {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  min-block-size: 44px;
+  padding: 4px 2px;
+  white-space: nowrap;
+  border-radius: calc(var(--radius-md) - 4px);
+  color: rgb(var(--cream-200));
+  font-weight: 700;
+  font-size: var(--text-sm);
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.segmentLabel {
+  font-variant-numeric: tabular-nums;
+}
+
+.segmentHint {
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  color: rgb(var(--cream-300));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .input:not(:checked):not(:disabled) + .segment:hover {
+    background: rgb(var(--felt-700) / 0.8);
+    color: rgb(var(--cream-50));
+  }
+}
+
+.input:checked + .segment {
+  background: var(--brass-face);
+  color: rgb(var(--ink-900));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 2px 0 rgb(var(--brass-700)),
+    0 3px 8px -3px rgb(0 0 0 / 0.6);
+}
+.input:checked + .segment .segmentHint {
+  color: rgb(var(--ink-700));
+}
+
+.input:focus-visible + .segment {
+  outline: 3px solid rgb(var(--focus));
+  outline-offset: 2px;
+}
+
+.fieldset:disabled .segment {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

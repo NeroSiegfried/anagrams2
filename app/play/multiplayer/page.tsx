@@ -1,13 +1,17 @@
-import { MultiplayerLobby } from '@/components/multiplayer-lobby'
-import { Navbar } from '@/components/navbar'
+import type { Metadata } from 'next'
+import { AppShell } from '@/components/layout'
+import { HubScreen } from '@/components/screens/hub-screen'
+import { MAIN_NAV } from '@/components/screens/nav'
+
+export const metadata: Metadata = {
+  title: 'Multiplayer',
+  description: 'Create a room and share the link, or join a friend with a code. No account needed.',
+}
 
 export default function MultiplayerPage() {
   return (
-    <>
-      <Navbar />
-      <div className="min-h-screen bg-green-900 pt-20">
-        <MultiplayerLobby />
-      </div>
-    </>
+    <AppShell nav={MAIN_NAV}>
+      <HubScreen />
+    </AppShell>
   )
 }

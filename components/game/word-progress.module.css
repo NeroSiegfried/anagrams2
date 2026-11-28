@@ -1,0 +1,148 @@
+.progress {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count {
+  /* Stable width (up to "999 / 999") so the meter doesn't move when the numbers arrive or grow. */
+  min-inline-size: 5.6em;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-md);
+  line-height: 1;
+  color: rgb(var(--cream-50));
+  white-space: nowrap;
+}
+.count strong {
+  font-weight: 800;
+}
+.of {
+  color: rgb(var(--fg-muted));
+  font-weight: 600;
+}
+
+.meter {
+  flex: 1;
+  block-size: 4px;
+  border-radius: var(--radius-pill);
+  background: rgb(var(--felt-950) / 0.6);
+  overflow: hidden;
+}
+.meterFill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: rgb(var(--success));
+  /* transform, not width: no layout on every word found */
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+/* One chip per length; they share the row equally and shrink their type before overflowing. */
+.chips {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  /* Fixed height: the row never changes size (skeleton -> live, 4 chips -> 8 chips, font clamps). */
+  block-size: 44px;
+  padding: 2px 2px 4px;
+  border-radius: var(--radius-sm);
+  background: rgb(var(--felt-950) / 0.45);
+  box-shadow: inset 0 0 0 1px rgb(var(--line) / 0.1);
+  overflow: hidden;
+}
+
+/* Fill bar along the bottom edge. */
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  block-size: 3px;
+  background: rgb(var(--success));
+  transform-origin: left;
+  transform: scaleX(var(--p));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.len,
+.ratio {
+  /* Full-width blocks: changing text never moves a box (no layout shift). */
+  display: block;
+  inline-size: 100%;
+  text-align: center;
+}
+
+.len {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(11px, 30cqi, 15px);
+  line-height: 1;
+  color: rgb(var(--brass-300));
+}
+
+.ratio {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: clamp(9px, 19cqi, 13px);
+  line-height: 1.1;
+  color: rgb(var(--cream-200));
+  white-space: nowrap;
+}
+
+.chip[data-started='true'] .ratio {
+  color: rgb(var(--cream-50));
+}
+
+.chip[data-complete='true'] {
+  background: var(--brass-face);
+  box-shadow: inset 0 -1px 0 rgb(var(--brass-600) / 0.6);
+}
+.chip[data-complete='true'] .len,
+.chip[data-complete='true'] .ratio {
+  color: rgb(var(--bonus-ink));
+}
+.chip[data-complete='true']::after {
+  display: none;
+}
+
+/* A length with no answers in this puzzle keeps its slot (stable chip count), muted. */
+.chip[data-empty='true'] {
+  background: rgb(var(--felt-950) / 0.25);
+}
+.chip[data-empty='true'] .len,
+.chip[data-empty='true'] .ratio {
+  color: rgb(var(--cream-400));
+}
+.chip[data-empty='true']::after {
+  display: none;
+}
+
+/* Loading skeleton: same geometry, muted (still AA: cream-300 on sunken felt). */
+.progress[data-loading='true'] .len,
+.progress[data-loading='true'] .ratio,
+.progress[data-loading='true'] .count {
+  color: rgb(var(--cream-300));
+}
+.progress[data-loading='true'] .chip::after {
+  display: none;
+}

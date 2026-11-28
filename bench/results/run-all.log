@@ -1,0 +1,37 @@
+[v1] coldLoad ... ok (14.6s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v1.json
+[v2] coldLoad ... ok (13.8s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v2.json
+[v1] interaction ... ok (74.3s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v1.json
+[v2] interaction ... ok (74.9s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v2.json
+[v1] puzzleApi ... ok (6.3s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v1.json
+[v2] puzzleApi ... ok (0.1s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v2.json
+[v1] multiplayer ... ok (90.4s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v1.json
+[v2] multiplayer ... ok (91.7s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v2.json
+[v1] integrity ... ok (6.7s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v1.json
+[v2] integrity ... ok (34.7s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v2.json
+[v1] axe ... ok (8.1s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v1.json
+[v2] axe ... ok (7.1s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v2.json
+[v1] flows ... ok (12.9s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v1.json
+[v2] flows ... ok (4.7s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v2.json
+[v1] lighthouse ... ok (43.1s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v1.json
+[v2] lighthouse ... ok (41.8s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v2.json
+[v1] screens ... ok (16.7s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v1.json
+[v2] screens ... ok (17.8s)
+wrote C:\Users\VICTOR NABASU\Documents\Projects\anagrams2\bench\results\v2.json
+ALL DONE

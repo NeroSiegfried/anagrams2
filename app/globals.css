@@ -2,395 +2,340 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
+/* ==========================================================================
+   Anagrams v2 design tokens (AD-11)
+   One theme: the felt table. Wooden letter tiles, brass accents, cream type.
+
+   Colours are RGB channel triplets so both plain CSS and Tailwind opacity
+   modifiers work:  color: rgb(var(--cream-100));  bg-felt-900/60
+   Every text/background pairing used by the components meets WCAG AA
+   (contrast table in docs/redesign/ui.md).
+   ========================================================================== */
+:root {
+  /* Felt (table surfaces) */
+  --felt-950: 5 33 24; /* #052118 deepest edge */
+  --felt-900: 8 48 31; /* #08301f page */
+  --felt-800: 12 63 41; /* #0c3f29 panels */
+  --felt-700: 16 80 53; /* #105035 raised felt */
+  --felt-600: 21 100 67; /* #156443 table centre */
+  --felt-500: 28 122 82; /* #1c7a52 */
+  --felt-400: 42 149 102; /* #2a9566 */
+  --felt-300: 95 185 140; /* #5fb98c */
+
+  /* Cream (type on felt) */
+  --cream-50: 255 250 240; /* #fffaf0 */
+  --cream-100: 251 241 220; /* #fbf1dc body text */
+  --cream-200: 241 226 192; /* #f1e2c0 */
+  --cream-300: 220 202 160; /* #dccaa0 secondary text (AA on felt-700 and darker) */
+  --cream-400: 191 174 134; /* #bfae86 muted text (AA on felt-800 and darker) */
+
+  /* Wood (tiles, wooden controls) */
+  --wood-50: 253 246 231; /* #fdf6e7 */
+  --wood-100: 247 231 198; /* #f7e7c6 tile face */
+  --wood-200: 238 213 164; /* #eed5a4 */
+  --wood-300: 224 187 126; /* #e0bb7e */
+  --wood-400: 204 154 90; /* #cc9a5a */
+  --wood-500: 178 123 62; /* #b27b3e tile edge */
+  --wood-600: 146 96 44; /* #92602c */
+  --wood-700: 112 70 31; /* #70461f */
+  --wood-800: 80 49 22; /* #503116 */
+
+  /* Ink (type on wood, brass and cream) */
+  --ink-900: 43 26 11; /* #2b1a0b */
+  --ink-700: 77 53 32; /* #4d3520 */
+  --ink-500: 111 85 56; /* #6f5538 */
+
+  /* Brass (primary actions, highlights, focus) */
+  --brass-200: 251 231 168; /* #fbe7a8 */
+  --brass-300: 245 212 122; /* #f5d47a */
+  --brass-400: 236 189 79; /* #ecbd4f */
+  --brass-500: 217 162 50; /* #d9a232 */
+  --brass-600: 184 132 31; /* #b8841f */
+  --brass-700: 140 97 20; /* #8c6114 */
+
+  /* Semantic */
+  --success: 66 211 146; /* #42d392 glow / text on felt-800 and darker */
+  --success-surface: 223 248 234; /* #dff8ea */
+  --success-ink: 11 81 50; /* #0b5132 */
+  --danger: 255 161 148; /* #ffa194 text: 4.85:1 on felt-700, 6.1:1 on felt-800 */
+  --danger-strong: 179 38 30; /* #b3261e filled danger button (white text) */
+  --danger-surface: 255 228 224; /* #ffe4e0 */
+  --danger-ink: 140 29 18; /* #8c1d12 */
+  --warning: 245 184 74; /* #f5b84a */
+  --warning-surface: 253 240 210; /* #fdf0d2 */
+  --warning-ink: 107 66 0; /* #6b4200 */
+  --info-surface: 241 230 206; /* #f1e6ce */
+  --info-ink: 59 47 28; /* #3b2f1c */
+  --bonus: 255 213 90; /* #ffd55a pangram gold */
+  --bonus-surface: 255 241 194; /* #fff1c2 */
+  --bonus-ink: 74 50 0; /* #4a3200 */
+  --focus: 255 214 102; /* #ffd666 focus ring (≥8:1 on every felt) */
+
+  /* Semantic aliases (prefer these in page composition) */
+  --surface-page: var(--felt-900);
+  --surface-panel: var(--felt-800);
+  --surface-raised: var(--felt-700);
+  --surface-sunken: var(--felt-950);
+  --fg: var(--cream-100);
+  --fg-strong: var(--cream-50);
+  --fg-muted: var(--cream-300);
+  --fg-subtle: var(--cream-400);
+  --fg-accent: var(--brass-300);
+  --line: 241 226 192; /* use with alpha: rgb(var(--line) / 0.14) */
+
+  /* Typography */
+  --font-ui: var(--font-sans, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial,
+    sans-serif;
+  --font-serif: var(--font-display, Georgia), Georgia, 'Times New Roman', serif;
+  --text-2xs: 0.6875rem; /* 11 */
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.875rem; /* 14 */
+  --text-md: 1rem; /* 16 */
+  --text-lg: 1.125rem; /* 18 */
+  --text-xl: 1.25rem; /* 20 */
+  --text-2xl: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem);
+  --text-3xl: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  --text-5xl: clamp(2.75rem, 1.9rem + 4.4vw, 4.75rem);
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --tracking-caps: 0.08em;
+
+  /* Space, layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --gutter: clamp(0.75rem, 3.5vw, 1.5rem);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --header-h: 3.5rem;
+  --header-h-game: 3rem;
+  --content-max: 72rem;
+  --touch: 44px; /* minimum touch target */
+
+  /* Tiles: hit area per letter (the board sizes these with CSS only) */
+  --tile-min: 44px;
+  --tile-max: 64px;
+  --tile-max-wrapped: 58px; /* two-row racks (9–10 letters on phones) stay a little smaller */
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-wood: inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -2px 0 rgb(var(--wood-500) / 0.55),
+    0 3px 0 rgb(var(--wood-600)), 0 5px 10px -3px rgb(0 0 0 / 0.55);
+  --shadow-wood-pressed: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -1px 0 rgb(var(--wood-500) / 0.5),
+    0 1px 0 rgb(var(--wood-600)), 0 2px 4px -2px rgb(0 0 0 / 0.5);
+  --shadow-brass: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -2px 0 rgb(var(--brass-600) / 0.6),
+    0 3px 0 rgb(var(--brass-700)), 0 6px 14px -4px rgb(0 0 0 / 0.55);
+  --shadow-brass-pressed: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 0 rgb(var(--brass-700)),
+    0 2px 6px -2px rgb(0 0 0 / 0.5);
+  --shadow-felt-raised: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 3px 0 rgb(var(--felt-950)),
+    0 6px 14px -6px rgb(0 0 0 / 0.6);
+  --shadow-felt-inset: inset 0 2px 5px rgb(0 0 0 / 0.5), inset 0 -1px 0 rgb(255 255 255 / 0.06);
+  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 12px 32px -14px rgb(0 0 0 / 0.7);
+  --shadow-overlay: 0 24px 60px -12px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(var(--line) / 0.12);
+
+  /* Surfaces. Textures are pre-rendered raster tiles (public/textures), rendered once from the original
+     feTurbulence SVGs: procedural SVG filters get re-rasterised on repaints, which cost tap latency.
+     --noise is an OPAQUE grayscale tile (g = 1 - alpha of the old black noise): always paint it with
+     background-blend-mode: multiply over the layers below (mathematically the same result, ~3-8 kB).
+     --grain is brown with alpha (normal blending). */
+  --noise: url('/textures/felt-noise-2x.webp');
+  --noise-size: 90px 90px;
+  --grain: url('/textures/wood-grain.webp');
+  --grain-size: 240px 80px;
+  --felt-gradient: radial-gradient(120% 85% at 50% 35%, rgb(var(--felt-600)) 0%, rgb(var(--felt-800)) 52%,
+      rgb(var(--felt-950)) 100%);
+  --wood-face: linear-gradient(180deg, rgb(var(--wood-50)) 0%, rgb(var(--wood-100)) 38%, rgb(var(--wood-200)) 100%);
+  --brass-face: linear-gradient(180deg, rgb(var(--brass-200)) 0%, rgb(var(--brass-300)) 40%, rgb(var(--brass-400)) 100%);
+
+  /* Motion. --motion is 1, or 0 when the user prefers reduced motion: multiply movement durations by it.
+     Colour/opacity feedback keeps its normal duration so state changes stay perceivable. */
+  --motion: 1;
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+  --dur-feedback: 520ms;
+  --dur-celebrate: 1100ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layers */
+  --z-header: 40;
+  --z-overlay: 50;
+  --z-dialog: 60;
+
+  color-scheme: dark;
+}
+
+@supports (background-image: image-set(url('/textures/felt-noise-1x.webp') 1x)) {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 142.1 76.2% 36.3%;
-    --primary-foreground: 355.7 100% 97.3%;
-    --secondary: 240 5.9% 90%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 142.1 76.2% 36.3%;
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 142.1 70.0% 45.3%;
-    --primary-foreground: 144.9 80.4% 10%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 142.1 76.2% 36.3%;
+    --noise: image-set(url('/textures/felt-noise-1x.webp') 1x, url('/textures/felt-noise-2x.webp') 2x);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0;
+  }
+}
+:root[data-motion='reduce'] {
+  --motion: 0;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
 @layer base {
-  * {
-    @apply border-border;
+  html {
+    /* Only seen beyond the fixed felt layer (overscroll): a flat colour, so it costs nothing on repaints. */
+    background-color: rgb(var(--felt-900));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
+
   body {
-    @apply bg-background text-foreground;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+    color: rgb(var(--fg));
+    background: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The felt: one fixed layer on its own compositor layer (will-change), painted once. Taps and animations
+     repaint the content above it, never the textured felt; textures are kept on phones. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--noise), var(--felt-gradient);
+    background-size: var(--noise-size), 100% 100%;
+    background-blend-mode: multiply, normal;
+    will-change: transform;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    color: rgb(var(--fg-strong));
+    text-wrap: balance;
+  }
+  /* Semantic defaults (utilities still override them). */
+  h1 {
+    font-size: var(--text-3xl);
+  }
+  h2 {
+    font-size: var(--text-xl);
+  }
+  h3 {
+    font-size: var(--text-lg);
+  }
+  h4 {
+    font-size: var(--text-md);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--focus));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--brass-300));
+    color: rgb(var(--ink-900));
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--felt-400) / 0.7) transparent;
+  }
+
+  [hidden] {
+    display: none !important;
   }
 }
 
-/* Casino-style background patterns */
-.casino-table {
-  background: linear-gradient(135deg, #0d4f2c 0%, #1a5f3f 100%);
-  position: relative;
-}
-
-.casino-table::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: 
-    radial-gradient(circle at 50px 50px, rgba(255, 215, 0, 0.08) 1px, transparent 1px),
-    radial-gradient(circle at 100px 100px, rgba(255, 215, 0, 0.05) 1px, transparent 1px);
-  background-size: 100px 100px, 200px 200px;
-  pointer-events: none;
-}
-
-.game-card {
-  background: linear-gradient(145deg, #1a7a3e 0%, #0f5d2a 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-.felt-pattern {
-  background: linear-gradient(135deg, #1a7a3e 0%, #0f5d2a 50%, #1a7a3e 100%);
-  position: relative;
-}
-
-.felt-pattern::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: radial-gradient(circle at 25% 25%, rgba(255, 215, 0, 0.1) 2px, transparent 2px),
-    radial-gradient(circle at 75% 75%, rgba(255, 215, 0, 0.1) 2px, transparent 2px),
-    linear-gradient(45deg, transparent 30%, rgba(255, 215, 0, 0.02) 50%, transparent 70%);
-  background-size: 40px 40px, 40px 40px, 80px 80px;
-  pointer-events: none;
-}
-
-.letter-tile {
-  @apply relative flex items-center justify-center text-2xl font-bold rounded-md shadow-lg cursor-pointer select-none transition-all duration-200 ease-in-out;
-  width: 56px;
-  height: 56px;
-  background: linear-gradient(145deg, #f5deb3 0%, #deb887 100%);
-  border: 2px solid #8b4513;
-  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.3), inset -2px -2px 4px rgba(139, 69, 19, 0.3), 0 4px 8px
-    rgba(0, 0, 0, 0.2);
-}
-
-.letter-tile::before {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  right: 1px;
-  bottom: 1px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
-  border-radius: 4px;
-  pointer-events: none;
-}
-
-.letter-tile:hover {
-  @apply transform scale-105;
-  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.4), inset -2px -2px 4px rgba(139, 69, 19, 0.4), 0 6px 12px
-    rgba(0, 0, 0, 0.3);
-}
-
-.letter-tile:active {
-  @apply transform scale-95;
-}
-
-/* Make .letter-slot visually identical to .letter-tile by default */
-.letter-slot {
-  @apply flex items-center justify-center text-2xl font-bold rounded-md shadow-inner transition-all duration-300;
-  width: 56px;
-  height: 56px;
-  background: linear-gradient(145deg, #f5deb3 0%, #deb887 100%);
-  border: 2px solid #8b4513;
-  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.3), inset -2px -2px 4px rgba(139, 69, 19, 0.3), 0 4px 8px
-    rgba(0, 0, 0, 0.2);
-}
-
-.letter-slot.filled {
-  background: linear-gradient(145deg, #2d8f4f 0%, #1a7a3e 100%);
-  border-color: #deb887;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(222, 184, 135, 0.3);
-}
-
-.letter-slot.correct {
-  background: linear-gradient(145deg, #22c55e 0%, #16a34a 100%);
-  border-color: #fbbf24;
-  animation: correct-flash 0.5s ease-in-out;
-}
-
-.letter-slot.incorrect {
-  background: linear-gradient(145deg, #ef4444 0%, #dc2626 100%);
-  border-color: #fbbf24;
-  animation: incorrect-flash 0.5s ease-in-out;
-}
-
-.letter-slot.bonus {
-  background: linear-gradient(145deg, #fbbf24 0%, #f59e0b 100%);
-  border-color: #8b4513;
-  animation: bonus-flash 1s ease-in-out;
-}
-
-/* Empty slot: visually close to background */
-.empty-slot {
-  background: linear-gradient(145deg, #0f5d2a 0%, #1a7a3e 100%) !important;
-  border: 2px solid #8b4513 !important;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3) !important;
-}
-
-@keyframes correct-flash {
-  0%,
-  100% {
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 rgba(34, 197, 94, 0.5);
+/* ==========================================================================
+   Shared component helpers (used by components/ui, components/game, components/layout)
+   ========================================================================== */
+@layer components {
+  /* Felt panel: the standard container on the table. */
+  .felt-panel {
+    background: linear-gradient(180deg, rgb(var(--felt-700) / 0.55), rgb(var(--felt-800) / 0.75));
+    border: 1px solid rgb(var(--line) / 0.12);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-panel);
   }
-  50% {
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 20px rgba(34, 197, 94, 0.8);
+
+  /* Wooden rail around a felt surface (casino table edge). */
+  .wood-rail {
+    border: 6px solid transparent;
+    background:
+      linear-gradient(180deg, rgb(var(--felt-700)), rgb(var(--felt-800))) padding-box,
+      linear-gradient(160deg, rgb(var(--wood-400)), rgb(var(--wood-700)) 45%, rgb(var(--wood-500)) 100%) border-box;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35), inset 0 10px 30px -10px rgb(0 0 0 / 0.55), var(--shadow-panel);
+  }
+
+  /* Small caps label ("SCORE", "TIME"). */
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: rgb(var(--fg-muted));
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-@keyframes incorrect-flash {
-  0%,
-  100% {
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 rgba(239, 68, 68, 0.5);
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
   }
-  50% {
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 20px rgba(239, 68, 68, 0.8);
+  .safe-px {
+    padding-left: max(var(--gutter), var(--safe-left));
+    padding-right: max(var(--gutter), var(--safe-right));
   }
-}
-
-@keyframes bonus-flash {
-  0%,
-  100% {
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 rgba(251, 191, 36, 0.5);
+  .safe-pb {
+    padding-bottom: max(var(--space-3), var(--safe-bottom));
   }
-  25%,
-  75% {
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 30px rgba(251, 191, 36, 0.9);
-  }
-  50% {
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 40px rgba(251, 191, 36, 1);
-  }
-}
-
-.wood-button {
-  background: linear-gradient(145deg, #deb887 0%, #cd853f 100%);
-  border: 2px solid #8b4513;
-  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.3), inset -2px -2px 4px rgba(139, 69, 19, 0.3), 0 4px 8px
-    rgba(0, 0, 0, 0.2);
-  transition: all 0.2s ease;
-}
-
-.wood-button:hover {
-  background: linear-gradient(145deg, #cd853f 0%, #a0522d 100%);
-  box-shadow: inset 2px 2px 4px rgba(255, 255, 255, 0.2), inset -2px -2px 4px rgba(139, 69, 19, 0.4), 0 6px 12px
-    rgba(0, 0, 0, 0.3);
-}
-
-.wood-button:active {
-  box-shadow: inset 4px 4px 8px rgba(139, 69, 19, 0.4), inset -2px -2px 4px rgba(255, 255, 255, 0.1), 0 2px 4px
-    rgba(0, 0, 0, 0.2);
-}
-
-.wood-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  background: linear-gradient(145deg, #d3d3d3 0%, #a9a9a9 100%);
-}
-
-.score-card {
-  background: linear-gradient(145deg, #0f5d2a 0%, #1a7a3e 100%);
-  border: 2px solid #8b4513;
-  position: relative;
-  overflow: hidden;
-}
-
-.score-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: radial-gradient(circle at 20% 20%, rgba(255, 215, 0, 0.1) 1px, transparent 1px),
-    radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.1) 1px, transparent 1px);
-  background-size: 20px 20px;
-  pointer-events: none;
-}
-
-/* Sparkle animation for bonus words */
-@keyframes sparkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.sparkle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #fbbf24;
-  border-radius: 50%;
-  animation: sparkle 1s ease-in-out infinite;
-}
-
-.sparkle:nth-child(1) {
-  top: 10%;
-  left: 20%;
-  animation-delay: 0s;
-}
-.sparkle:nth-child(2) {
-  top: 20%;
-  right: 20%;
-  animation-delay: 0.2s;
-}
-.sparkle:nth-child(3) {
-  bottom: 20%;
-  left: 30%;
-  animation-delay: 0.4s;
-}
-.sparkle:nth-child(4) {
-  bottom: 10%;
-  right: 30%;
-  animation-delay: 0.6s;
-}
-
-/* Responsive adjustments */
-/* Remove mobile overrides for .letter-tile and .letter-slot size, since size is now set inline */
-@media (max-width: 640px) {
-  .letter-tile, .letter-slot {
-    width: 48px;
-    height: 48px;
-    font-size: 1.125rem;
-  }
-  
-  .game-card {
-    background: transparent !important;
-  }
-  
-  .game-card::before {
-    display: none;
-  }
-  
-  .felt-pattern {
-    background: transparent !important;
-  }
-  
-  .felt-pattern::before {
-    display: none;
-  }
-  
-  .casino-table {
-    background: #0d4f2c !important;
-  }
-  
-  .casino-table::before {
-    display: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .letter-tile, .letter-slot {
-    width: unset;
-    height: unset;
-    font-size: unset;
-  }
-}
-
-/* Enhanced feedback animations for word submission */
-.feedback-correct {
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
-  box-shadow: 0 0 20px 4px #22c55e !important;
-  transform: scale(1.05) !important;
-  transition: all 0.3s ease !important;
-}
-
-.feedback-incorrect {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
-  box-shadow: 0 0 20px 4px #ef4444 !important;
-  transform: scale(1.05) !important;
-  transition: all 0.3s ease !important;
-}
-
-.feedback-bonus {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%) !important;
-  box-shadow: 0 0 30px 8px #fbbf24, 0 0 50px 12px #f59e0b !important;
-  transform: scale(1.1) !important;
-  transition: all 0.4s ease !important;
-}
-
-.shake {
-  animation: shake 0.6s ease-in-out;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0) scale(1.05); }
-  10%, 30%, 50%, 70%, 90% { transform: translateX(-8px) scale(1.05); }
-  20%, 40%, 60%, 80% { transform: translateX(8px) scale(1.05); }
-}
-
-.sparkle {
-  position: relative;
-}
-
-.sparkle::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: -10px;
-  right: -10px;
-  bottom: -10px;
-  background: radial-gradient(circle, #fbbf24 0%, transparent 70%);
-  animation: sparkle-pulse 0.8s ease-in-out;
-  z-index: -1;
-}
-
-@keyframes sparkle-pulse {
-  0% { opacity: 0; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.2); }
-  100% { opacity: 0; transform: scale(1.5); }
 }

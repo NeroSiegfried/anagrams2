@@ -1,0 +1,44 @@
+{
+  "dir": ".",
+  "sourceFiles": 126,
+  "sourceLines": 9571,
+  "largestFiles": [
+    {
+      "file": "lib/server/rooms/service.ts",
+      "loc": 447
+    },
+    {
+      "file": "lib/server/rooms/machine.ts",
+      "loc": 418
+    },
+    {
+      "file": "lib/game/client/use-room.ts",
+      "loc": 411
+    },
+    {
+      "file": "lib/game/client/use-solo-game.ts",
+      "loc": 357
+    },
+    {
+      "file": "components/screens/hub-screen.tsx",
+      "loc": 278
+    }
+  ],
+  "inlineStyleObjects": 15,
+  "visualInlineStyles": 3,
+  "hexColorsInComponents": 11,
+  "importantInCss": 4,
+  "cssFiles": 27,
+  "cssLines": 3576,
+  "anyTypes": 1,
+  "consoleCalls": 5,
+  "testFiles": 20,
+  "testCases": 199,
+  "dependencies": 7,
+  "devDependencies": 9,
+  "apiRoutes": 14,
+  "lockfiles": [
+    "package-lock.json"
+  ],
+  "typeCheckDuringBuild": true
+}

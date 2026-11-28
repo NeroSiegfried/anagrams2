@@ -1,0 +1,72 @@
+.card {
+  position: relative;
+  color: rgb(var(--fg));
+  border-radius: var(--radius-lg);
+}
+
+.card[data-variant='panel'] {
+  background: linear-gradient(180deg, rgb(var(--felt-700) / 0.6), rgb(var(--felt-800) / 0.8));
+  border: 1px solid rgb(var(--line) / 0.13);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Felt framed by a wooden rail: the casino table edge. */
+.card[data-variant='rail'] {
+  border: 6px solid transparent;
+  border-radius: var(--radius-xl);
+  background:
+    var(--noise) padding-box,
+    radial-gradient(130% 100% at 50% 0%, rgb(var(--felt-600)), rgb(var(--felt-800)) 70%) padding-box,
+    linear-gradient(165deg, rgb(var(--wood-300)), rgb(var(--wood-600)) 40%, rgb(var(--wood-700)) 60%, rgb(var(--wood-400)))
+      border-box;
+  background-size: var(--noise-size), auto, auto;
+  background-blend-mode: multiply, normal, normal;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.35),
+    inset 0 12px 28px -14px rgb(0 0 0 / 0.6),
+    0 18px 40px -18px rgb(0 0 0 / 0.75);
+}
+
+.card[data-padding='sm'] {
+  padding: var(--space-3);
+}
+.card[data-padding='md'] {
+  padding: var(--space-5);
+}
+.card[data-padding='lg'] {
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-5) 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  color: rgb(var(--fg-strong));
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: rgb(var(--fg-muted));
+}
+
+.content {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-5) var(--space-5);
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Anagrams",
+  "short_name": "Anagrams",
+  "description": "A cozy word game: unscramble the letters before the clock runs out. Play solo or race friends live.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08301f",
+  "theme_color": "#052118",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

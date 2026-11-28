@@ -1,0 +1,41 @@
+# Slurs that also have an innocent minor sense, so Wiktionary's labels alone don't remove them
+# (scripts/fetch-wiktionary.mjs flags a word only when it is mainly a slur). One word per line; inflections
+# (+s, +es, +ed, +ing, …) are removed too. Lines starting with # are comments.
+# Policy: an ordinary word with one offensive sense among many ("trap", "shine", "spook", "monster") stays playable.
+chink
+coolie
+coon
+darkey
+darkie
+darky
+dago
+dyke
+gippo
+golliwog
+gook
+gringo
+gyp
+heeb
+honkie
+honky
+hymie
+kike
+kraut
+mick
+paki
+pickaninny
+raghead
+redskin
+retard
+sambo
+shiksa
+spaz
+spic
+squaw
+towelhead
+tranny
+wetback
+wog
+wop
+yid
+fags
